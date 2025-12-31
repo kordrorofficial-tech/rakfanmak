@@ -1,0 +1,148 @@
+<script>
+const card=document.getElementById("card");
+const click=document.getElementById("click");
+
+/* เรื่องเปิด */
+const story=[
+ "ปีนี้เค้าเกือบจะไม่มีอะไรแล้ว",
+ "จนมาเจอแฟน",
+ "ขอบคุณที่เข้ามาในชีวิตเค้านะ"
+];
+let i=0;
+
+function showStory(){
+  if(i<story.length){
+    card.innerHTML=`<p class="fade">${story[i]}</p>`;
+    i++;
+    setTimeout(showStory,4000);
+  }else{
+    ask();
+  }
+}
+showStory();
+
+/* ===== คำถาม ===== */
+let dodgeCount = 0;
+
+function ask(){
+  dodgeCount = 0;
+  card.innerHTML=`
+    <h2>แฟนรักเค้ามั้ยยย 💖</h2>
+    <button class="love" onclick="yes()">รักแฟน</button>
+    <button class="no" id="no">ไม่รัก</button>
+  `;
+  dodge();
+}
+
+/* ===== ปุ่มไม่รัก (หลบ + แซว) ===== */
+function dodge(){
+  const no=document.getElementById("no");
+
+  function move(){
+    no.style.left = Math.random()*70 + "%";
+    no.style.top  = Math.random()*70 + "%";
+  }
+
+  function tease(){
+    const msg = [
+      "กดไม่โดนหรอก 😜",
+      "ยังจะพยายามอีกหรอ 😏",
+      "ดื้อจริงงง 😆"
+    ];
+    card.insertAdjacentHTML(
+      "beforeend",
+      `<p style="font-size:1.3rem;opacity:.8">${msg[dodgeCount-1]}</p>`
+    );
+  }
+
+  no.onmouseover=()=>{
+    if(dodgeCount < 3){
+      dodgeCount++;
+      move();
+      tease();
+    }
+  };
+
+  no.onclick=()=>{
+    click.play();
+    if(dodgeCount < 3){
+      dodgeCount++;
+      move();
+      tease();
+    }else{
+      card.innerHTML="<h2>ไม่รักจริงอ่ออ 😿</h2>";
+      setTimeout(ask,1500);
+    }
+  };
+}
+
+/* ===== กดรัก ===== */
+function yes(){
+  click.play();
+  card.innerHTML=`
+    <h1>HAPPY NEW YEAR KUB 🎉</h1>
+    <p>เค้าก็รักแฟนมากก ❤️</p>
+    <p>อยู่กับเค้าไปอีกหลายๆปีเลยนะ</p>
+    <p><b>ห้ามมีกิ๊ก</b></p>
+    <button class="love" onclick="hug()">กอดเค้าหน่อย</button>
+  `;
+  bigFireworks();
+}
+
+/* พลุใหญ่ */
+function bigFireworks(){
+  for(let i=0;i<6;i++){
+    let r=document.createElement("div");
+    r.className="rocket";
+    r.style.left=Math.random()*100+"vw";
+    document.body.appendChild(r);
+
+    setTimeout(()=>{
+      r.remove();
+      for(let j=0;j<12;j++){
+        let e=document.createElement("div");
+        e.className="explode";
+        e.style.left=r.style.left;
+        e.style.top=Math.random()*40+"vh";
+        e.style.background=`hsl(${Math.random()*360},100%,70%)`;
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),1600);
+      }
+    },900);
+  }
+}
+
+/* กอดเค้าหน่อย */
+function hug(){
+  for(let i=0;i<18;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="40%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2500);
+  }
+}
+
+/* พลุพื้นหลัง */
+setInterval(()=>{
+  let r=document.createElement("div");
+  r.className="rocket";
+  r.style.left=Math.random()*100+"vw";
+  document.body.appendChild(r);
+
+  setTimeout(()=>{
+    r.remove();
+    for(let j=0;j<8;j++){
+      let e=document.createElement("div");
+      e.className="explode";
+      e.style.left=r.style.left;
+      e.style.top=Math.random()*40+"vh";
+      e.style.background=`hsl(${Math.random()*360},100%,70%)`;
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),1600);
+    }
+  },900);
+},1400);
+</script>
